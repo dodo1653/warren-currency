@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Warren Currency brand renders: ?k=banner (1500x500) | og (1200x630) | q1 q2 q3 (1600x900 quote cards)
+   real public-domain portrait + accountant's ledger paper + the real quote. served from the repo root (tools/serve). */
+*{margin:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#f3f0e2}
+.paper{position:absolute;inset:0;background:#f3f0e2;
+  background-image:repeating-linear-gradient(180deg,transparent 0 55px,rgba(70,140,95,.38) 55px 56.4px),linear-gradient(90deg,transparent 0,transparent calc(var(--red) - 3px),rgba(200,60,60,.5) calc(var(--red) - 3px),rgba(200,60,60,.5) calc(var(--red) - 1.6px),transparent calc(var(--red) - 1.6px),transparent calc(var(--red) + 3px),rgba(200,60,60,.5) calc(var(--red) + 3px),rgba(200,60,60,.5) calc(var(--red) + 4.4px),transparent calc(var(--red) + 4.4px))}
+.grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:multiply}
+.photo{position:absolute;top:0;bottom:0;right:0;background-size:cover;background-position:center 20%;filter:sepia(.18) contrast(1.04) saturate(.9)}
+.photo{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 14%,rgba(0,0,0,.8) 30%,#000 46%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 14%,rgba(0,0,0,.8) 30%,#000 46%)}
+.t{position:absolute;color:#1f4d33;font-family:"Libre Baskerville",Georgia,serif}
+.h{font-weight:700;letter-spacing:.01em}
+.q{font-style:italic;color:#1d2a20}
+.m{font-family:"Courier Prime",monospace;color:#2f5d42}
+.stamp{position:absolute;width:var(--s);height:var(--s);border:calc(var(--s)*.03) solid rgba(178,34,34,.72);border-radius:50%;display:grid;place-items:center;color:rgba(178,34,34,.75);font:700 calc(var(--s)*.125) "Courier Prime",monospace;transform:rotate(-12deg);box-shadow:inset 0 0 0 calc(var(--s)*.05) #f3f0e200,inset 0 0 0 calc(var(--s)*.065) rgba(178,34,34,.6)}
+.stamp small{display:block;font-size:.42em;text-align:center;letter-spacing:.08em}
+.coin{position:absolute;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .6 0"/></filter></svg>
+<div id="root"></div>
+<script>
+const k = new URLSearchParams(location.search).get('k') || 'banner'
+const S = { banner: [1500, 500], og: [1200, 630], q1: [1600, 900], q2: [1600, 900], q3: [1600, 900] }[k], [W, H] = S
+document.body.style.width = W + 'px'; document.body.style.height = H + 'px'
+const P = '../assets/photos/', C = '../assets/coin/warren-currency.png'
+const stamp = (x, y, s, top = 'ONLY') => `<div class="stamp" style="left:${x}px;top:${y}px;--s:${s}px"><div><small>${top}</small>21,000,000<small>NO MORE</small></div></div>`
+const grain = `<svg class="grain" width="${W}" height="${H}"><rect width="100%" height="100%" filter="url(#n)"/></svg>`
+let html = ''
+if (k === 'banner') html = `<div class="paper" style="--red:820px"></div>${grain}<div class="photo" style="width:800px;background-image:url(${P}buffett-02.jpg);background-position:64% 22%"></div>
+  <div class="t h" style="left:70px;top:122px;font-size:56px">WARREN CURRENCY</div>
+  <div class="t q" style="left:72px;top:216px;font-size:24px;width:600px;line-height:1.45">"I'll say there's only going to be 21 million of them. And you can have a little ledger sheet..."</div>
+  <div class="t m" style="left:72px;top:330px;font-size:19px">Warren Buffett · CNBC · February 2020</div>`
+if (k === 'og') html = `<div class="paper" style="--red:700px"></div>${grain}<div class="photo" style="width:620px;background-image:url(${P}buffett-01.jpg)"></div>
+  <img class="coin" src="${C}" style="left:64px;top:70px;width:120px">
+  <div class="t h" style="left:64px;top:228px;font-size:58px;line-height:1.08">WARREN<br>CURRENCY</div>
+  <div class="t q" style="left:66px;top:386px;font-size:23px;width:560px;line-height:1.45">"There's only going to be 21 million of them."</div>
+  <div class="t m" style="left:66px;top:470px;font-size:19px">$Warren · Get your little ledger sheet</div>`
+if (k === 'q1') html = `<div class="paper" style="--red:960px"></div>${grain}<div class="photo" style="width:760px;background-image:url(${P}buffett-03.jpg);background-position:center 30%"></div>
+  <div class="t q" style="left:90px;top:160px;font-size:50px;width:800px;line-height:1.36">"In the end, I may start a Warren currency."</div>
+  <div class="t m" style="left:94px;top:420px;font-size:24px">Warren Buffett, CNBC, February 2020</div>${stamp(110, 560, 230, 'MAYBE')}`
+if (k === 'q2') html = `<div class="paper" style="--red:960px"></div>${grain}<div class="photo" style="width:760px;background-image:url(${P}buffett-04.jpg);background-position:center 25%"></div>
+  <div class="t q" style="left:90px;top:150px;font-size:50px;width:820px;line-height:1.36">"I'll say there's only going to be 21 million of them."</div>
+  <div class="t m" style="left:94px;top:420px;font-size:24px">Warren Buffett, CNBC, February 2020</div>${stamp(110, 560, 230)}`
+if (k === 'q3') html = `<div class="paper" style="--red:960px"></div>${grain}<div class="photo" style="width:760px;background-image:url(${P}buffett-02.jpg);background-position:62% 25%"></div>
+  <div class="t q" style="left:90px;top:130px;font-size:46px;width:820px;line-height:1.38">"And you can have a little ledger sheet from me and everything that says you have it."</div>
+  <div class="t m" style="left:94px;top:470px;font-size:24px">Warren Buffett, CNBC, February 2020</div>
+  <div class="t m" style="left:94px;top:560px;font-size:30px;color:#1f4d33;font-weight:700">Get yours: the little ledger sheet</div>`
+document.getElementById('root').innerHTML = html
+Promise.all([document.fonts.load('700 40px "Libre Baskerville"'), document.fonts.load('italic 400 40px "Libre Baskerville"'), document.fonts.load('700 20px "Courier Prime"'), ...[...document.querySelectorAll('img')].map((i) => i.decode().catch(() => {}))])
+  .then(() => new Promise((r) => { const u = getComputedStyle(document.querySelector('.photo')).backgroundImage.slice(5, -2); const im = new Image(); im.onload = im.onerror = r; im.src = u }))
+  .then(() => setTimeout(() => (window.READY = true), 300))
+</script></body></html>

@@ -1,0 +1,49 @@
+Warren Currency · posts. Links: site https://dodo1653.github.io/warren-currency · ledger https://dodo1653.github.io/warren-currency/ledger.html · code https://github.com/dodo1653/warren-currency
+Images in ../assets. Every quote is the exact CNBC transcript (Feb 2020, 1:46:44).
+
+=== BIO (≤160) ===
+"I may start a Warren currency. Only 21 million of them." Get your little ledger sheet. Not affiliated with Mr. Buffett. $Warren
+
+=== 1 · THE QUOTE (attach: brand/q1.png) ===
+In 2020, on CNBC, Warren Buffett said he might start a Warren currency.
+
+Only 21 million of them, and a little ledger sheet that says you have it.
+
+Here's the ledger sheet.
+
+=== 2 · THE LEDGER SHEET (attach: posts/ledger-sample.png) ===
+"You can have a little ledger sheet from me and everything that says you have it."
+
+Paste your wallet, get your page: your $Warren, your share of the 21 million, and what it's worth in Berkshire shares.
+
+dodo1653.github.io/warren-currency/ledger.html
+
+=== 3 · PRICED IN BERKSHIRE (attach: brand/q2.png) ===
+$Warren doesn't trade against SOL. It trades against tokenized Berkshire Hathaway.
+
+Every ledger sheet shows your holding in Berkshire Class B shares. He'd at least like the accounting.
+
+=== 4 · WHY 21 MILLION ===
+21 million is Bitcoin's supply.
+
+Buffett was making fun of it: a currency is a number someone promises not to print more of, plus a record that says you have some.
+
+So here's the record.
+
+=== 5 · RECEIPTS (attach: brand/q3.png) ===
+The full line, CNBC, February 2020, at 1:46:44:
+
+"In the end, I may start a Warren currency. Maybe I can create one and I'll say there's only going to be 21 million of them."
+
+youtu.be/JvEas_zZ4fM?t=6404
+
+=== 6 · OPEN SOURCE ===
+Everything we made for $Warren is public: the ledger sheet, the cards, the research, the code.
+
+github.com/dodo1653/warren-currency
+
+=== 7 · SHARE PROMPT ===
+Post your ledger sheet. Show us your share of the 21 million.
+
+=== DISCLAIMER (pin as a reply under post 1) ===
+A community project. Not affiliated with, endorsed by or connected to Warren Buffett or Berkshire Hathaway. Not investment advice.

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ledger Sheet · Warren Currency</title>
+<meta name="description" content="Get your little ledger sheet: your $Warren, your share of the 21 million, its value in Berkshire B shares.">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="coin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+body{background:#fff;color:#000;font:16px/1.45 "Times New Roman",Times,serif;margin:0;padding:24px 16px 48px}
+.wrap{max-width:980px;margin:0 auto}
+a{color:#00e}
+h1{font-size:28px;text-align:center;margin:6px 0 2px}
+.sub{text-align:center;margin:0 0 18px}
+form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 14px}
+input{font:15px "Courier New",monospace;width:min(520px,100%);padding:9px 10px;border:1px solid #000;border-radius:0}
+button{font:15px "Times New Roman",serif;padding:9px 16px;border:1px solid #000;background:#efefef;cursor:pointer}
+button:active{transform:translateY(1px)}
+.msg{text-align:center;min-height:22px;font-size:15px}
+canvas{display:block;width:100%;height:auto;margin:8px auto 12px;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.fine{font-size:13px;margin-top:26px;text-align:center}
+body.bare{padding:0}body.bare .wrap{max-width:none}body.bare .wrap>*:not(canvas){display:none}body.bare canvas{margin:0;box-shadow:none;width:1600px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="index.html">&larr; Warren Currency</a></p>
+  <h1>The Little Ledger Sheet</h1>
+  <p class="sub">"And you can have a little ledger sheet... that says you have it." Paste your Solana wallet.</p>
+  <form id="f"><input id="w" placeholder="Your Solana wallet address" autocomplete="off" spellcheck="false"><button type="submit">Make my ledger sheet</button><button type="button" id="phantom">Use my wallet</button></form>
+  <div class="msg" id="msg">&nbsp;</div>
+  <canvas id="sheet" width="1600" height="1000"></canvas>
+  <div class="acts"><button id="dl">Download</button><button id="post">Post it on X</button></div>
+  <p class="fine">Read-only: the page reads your public balance from the chain and never asks for a signature. A sheet made by holders, not by Warren Buffett. Not affiliated with Warren Buffett or Berkshire Hathaway Inc.</p>
+</div>
+<script src="https://unpkg.com/@solana/web3.js@1.98.0/lib/index.iife.min.js"></script>
+<script src="ledger.js"></script>
+</body>
+</html>

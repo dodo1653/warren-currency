@@ -1,0 +1,4 @@
+// static server for the repo root (renders + local site preview): node tools/serve.mjs [port]
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'
+const R = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..'), T = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.css': 'text/css', '.svg': 'image/svg+xml' }
+http.createServer((q, s) => { const f = path.join(R, decodeURIComponent(new URL(q.url, 'http://x').pathname)); fs.readFile(f.endsWith(path.sep) ? f + 'index.html' : f, (e, b) => { if (e) { s.writeHead(404); return s.end() } s.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); s.end(b) }) }).listen(+process.argv[2] || 47960, '127.0.0.1')

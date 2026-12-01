@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warren Currency</title>
+<meta name="description" content="Warren Currency ($Warren): the coin from a joke Warren Buffett made on CNBC in 2020. Get your little ledger sheet.">
+<meta property="og:title" content="Warren Currency">
+<meta property="og:description" content="&quot;There's only going to be 21 million of them. And you can have a little ledger sheet...&quot;">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="coin.png">
+<style>
+/* an homage to the plainest website in finance: Times, blue links, a list, nothing else */
+body{background:#fff;color:#000;font:16px/1.45 "Times New Roman",Times,serif;margin:0;padding:24px 16px 48px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:30px;text-align:center;margin:10px 0 4px;letter-spacing:.02em}
+.sub{text-align:center;margin:0 0 6px}
+.ca{text-align:center;font:13px/1.4 "Courier New",monospace;margin:0 0 22px;word-break:break-all}
+.ca a{color:#00e}
+img.coin{display:block;margin:6px auto 14px;width:110px;height:110px}
+hr{border:0;border-top:1px solid #000;margin:18px 0}
+ul.links{columns:2;column-gap:40px;padding-left:20px;margin:0}
+ul.links li{margin:0 0 9px;break-inside:avoid}
+a{color:#00e}a:visited{color:#551a8b}
+blockquote{margin:18px 24px;font-style:italic}
+.src{font-size:14px;margin:-8px 24px 0}
+.fine{font-size:13px;margin-top:26px}
+.live{font:14px/1.5 "Courier New",monospace;text-align:center;margin:6px 0 0}
+@media(max-width:560px){ul.links{columns:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="coin" src="coin.png" alt="Warren Currency">
+  <h1>WARREN CURRENCY</h1>
+  <p class="sub">$Warren · paired with Berkshire Hathaway (BRK.Bx) on Solana</p>
+  <p class="ca">CA: <a href="https://dexscreener.com/solana/HRPzFNK7FBQKNJqNRL8ERFbUcMR7BjX9f3dY9Ph3i9jo" target="_blank" rel="noopener">HRPzFNK7FBQKNJqNRL8ERFbUcMR7BjX9f3dY9Ph3i9jo</a></p>
+  <p class="live" id="live">&nbsp;</p>
+  <hr>
+  <ul class="links">
+    <li><a href="ledger.html"><b>Get your little ledger sheet</b></a></li>
+    <li><a href="#quote">What he said (CNBC, 2020)</a></li>
+    <li><a href="ledger.html#sample">A sample ledger sheet</a></li>
+    <li><a href="#21m">Why 21 million</a></li>
+    <li><a href="https://dexscreener.com/solana/HRPzFNK7FBQKNJqNRL8ERFbUcMR7BjX9f3dY9Ph3i9jo" target="_blank" rel="noopener">Chart</a></li>
+    <li><a href="https://github.com/dodo1653/warren-currency" target="_blank" rel="noopener">Source code and assets</a></li>
+    <li><a href="https://youtu.be/JvEas_zZ4fM?t=6404" target="_blank" rel="noopener">The interview, at 1:46:44</a></li>
+    <li><a href="#fine">Disclaimer</a></li>
+  </ul>
+  <hr>
+  <h3 id="quote">What he said</h3>
+  <blockquote>"And uh, you know, in the end, I may start a Warren currency. You know, maybe I can create one and I'll say there's only going to be 21 million of them. And you can have a little ledger sheet from me and everything that says you have it..."</blockquote>
+  <p class="src">Warren Buffett, CNBC, February 2020, talking about cryptocurrency. <a href="https://youtu.be/JvEas_zZ4fM?t=6404" target="_blank" rel="noopener">Watch it</a>.</p>
+  <h3 id="21m">Why 21 million</h3>
+  <p>Bitcoin has a fixed supply of 21 million. Buffett, who has said he will never own any cryptocurrency, was making fun of the idea: a currency is just a number someone promises not to print more of, and a ledger that says you have some.</p>
+  <p>$Warren has a supply of 1,000,000,000. The ledger sheet shows your holding both ways: your coins, and your share of the 21 million he described.</p>
+  <h3>The ledger sheet</h3>
+  <p>Paste your Solana wallet and get a ledger page with your $Warren, its value in dollars, and its value in Berkshire Hathaway Class B shares, live. <a href="ledger.html">Get yours</a>.</p>
+  <hr>
+  <p class="fine" id="fine">A community coin. Not affiliated with, endorsed by or connected to Warren Buffett or Berkshire Hathaway Inc. Nothing here is investment advice. Photographs are public domain or Creative Commons, credited in the repository.</p>
+</div>
+<script>
+// live price, in dollars and in Berkshire B shares (the pool trades against tokenized BRK.B)
+fetch('https://api.dexscreener.com/tokens/v1/solana/HRPzFNK7FBQKNJqNRL8ERFbUcMR7BjX9f3dY9Ph3i9jo').then(r => r.json()).then((ps) => {
+  const p = (ps || []).sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))[0]; if (!p) return
+  const mc = p.marketCap || p.fdv || 0, brk = p.quoteToken?.symbol === 'BRK.Bx' ? +p.priceNative : null
+  document.getElementById('live').textContent = `Market cap $${Math.round(mc).toLocaleString('en-US')}` + (brk ? ` · 1,000,000 $Warren = ${(brk * 1e6).toFixed(4)} BRK.B shares` : '')
+}).catch(() => {})
+</script>
+</body>
+</html>
